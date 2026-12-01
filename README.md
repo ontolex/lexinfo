@@ -58,10 +58,12 @@ The usages give usage restrictions on a sense and are listed in `data/usages.csv
 
 ### Collocation Metrics
 
-The collocation metrics are listed in `data/collocation_metrics.csv` (ID, label
-and definition). They are datatype properties and sub-properties of the
-collocation score property (`frac:cScore`) of the OntoLex module for Frequency,
-Attestation and Corpus Information (FrAC).
+The collocation metrics are listed in `data/collocation_metrics.csv` (ID, label,
+definition and an optional LexInfo superproperty). They are datatype properties
+and sub-properties of the collocation score property (`frac:cScore`) of the
+OntoLex module for Frequency, Attestation and Corpus Information (FrAC), and of
+the superproperty if one is given (e.g., `associationConfidence` is also a
+sub-property of `confidence`).
 
 ### Arguments and Frames
 
