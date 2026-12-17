@@ -321,7 +321,7 @@ if args.prior:
 
 if args.out_dir:
     os.makedirs(args.out_dir, exist_ok=True)
-    for ext, fmt in (("owl", "pretty-xml"), ("ttl", "turtle"),
+    for ext, fmt in (("owl", "xml"), ("ttl", "turtle"),
                      ("nt", "nt"), ("jsonld", "json-ld")):
         g.serialize(destination=os.path.join(args.out_dir, "lexinfo." + ext),
                     format=fmt, encoding="utf-8")
