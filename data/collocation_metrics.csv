@@ -11,6 +11,6 @@ logLikelihood,log-likelihood,"The log-likelihood ratio test statistic (G²) for 
 tScore,t-score,Student's t test statistic for the co-occurrence of two words: (f(xy) - f(x) f(y) / N) / √f(xy) (Church et al. 1991).,
 chi2,chi-square,"Pearson's chi-square test statistic for the independence of two words, computed from their 2×2 contingency table: N (O11 O22 - O12 O21)² / ((O11 + O12)(O11 + O21)(O12 + O22)(O21 + O22)).",
 support,support,"For an association rule between two words, the proportion of contexts in which both occur: f(xy) / N.",
-associationConfidence,association confidence,"For an association rule from x to y, the proportion of contexts containing x that also contain y: f(xy) / f(x). Asymmetric, so the collocation must identify its head x.",confidence
+associationConfidence,association confidence,"For an association rule from x to y, the proportion of contexts containing x that also contain y: f(xy) / f(x). Asymmetric, so the collocation must identify its head x.",ontolex:confidence
 lift,lift,"For an association rule between two words, how many times more often they occur together than expected if they were statistically independent: f(xy) N / (f(x) f(y)). Also known as interest.",
 conviction,conviction,"For an association rule from x to y, the ratio of the expected frequency of x occurring without y, if they were independent, to the observed frequency of such errors: (1 - f(y) / N) / (1 - f(xy) / f(x)).",
