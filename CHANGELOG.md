@@ -14,7 +14,7 @@ frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo`.
 - Form variant properties for the new mood values: `conditionalMoodForm`, `gerundiveMoodForm`,
   `infinitiveMoodForm`, `participleMoodForm` and `supineMoodForm`
 - `associationConfidence`, the confidence of an association rule, as a sub-property of
-  `frac:cScore` and `ontolex:confidence` (#53)
+  `frac:cScore` (#53)
 - Collocation metrics used by OntoLex FrAC, as sub-properties of `frac:cScore`: `relFreq`, `pmi`,
   `pmi2`, `pmi3`, `pmiLogFreq`, `dice`, `logDice`, `minSensitivity`, `logLikelihood`, `tScore`,
   `chi2`, `support`, `lift` and `conviction` (#50)

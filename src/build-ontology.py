@@ -150,8 +150,6 @@ if os.path.exists("data/collocation_metrics.csv"):
         g.add((lexinfo[row[0]], RDFS.label, Literal(row[1], lang="en")))
         g.add((lexinfo[row[0]], RDFS.comment, Literal(row[2], lang="en")))
         g.add((lexinfo[row[0]], RDFS.subPropertyOf, frac.cScore))
-        if row[3]:
-            g.add((lexinfo[row[0]], RDFS.subPropertyOf, g.namespace_manager.expand_curie(row[3])))
         lexinfo_ids.add(row[0])
 
 with open("data/representations.csv") as inp:
