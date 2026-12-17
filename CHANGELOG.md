@@ -2,9 +2,15 @@
 
 All notable changes to LexInfo. Every version is a
 [GitHub release](https://github.com/ontolex/lexinfo/releases) and is published,
-frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo`.
+frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo` (3.0 at
+`.../3.0.0/lexinfo`).
 
 ## [Unreleased]
+
+### Changed
+
+- `http://www.lexinfo.net/ontology/3.0/lexinfo` now serves the newest 3.x release, so that terms
+  added after 3.0 resolve. LexInfo 3.0 is at `http://www.lexinfo.net/ontology/3.0.0/lexinfo`
 
 ## [3.1] - 2026-12-17
 

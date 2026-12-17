@@ -29617,7 +29617,7 @@
     ],
     "http://www.w3.org/2002/07/owl#priorVersion": [
       {
-        "@id": "http://www.lexinfo.net/ontology/3.0/lexinfo"
+        "@id": "http://www.lexinfo.net/ontology/3.0.0/lexinfo"
       }
     ],
     "http://www.w3.org/2002/07/owl#versionIRI": [

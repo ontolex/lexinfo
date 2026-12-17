@@ -1231,7 +1231,7 @@ He is happy/*happy is him</rdfs:comment>
     <owl:versionInfo>3.1</owl:versionInfo>
     <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</terms:modified>
     <owl:versionIRI rdf:resource="http://www.lexinfo.net/ontology/3.1/lexinfo"/>
-    <owl:priorVersion rdf:resource="http://www.lexinfo.net/ontology/3.0/lexinfo"/>
+    <owl:priorVersion rdf:resource="http://www.lexinfo.net/ontology/3.0.0/lexinfo"/>
   </owl:Ontology>
   <owl:Class rdf:about="http://www.lexinfo.net/ontology/3.0/lexinfo#AdjectiveScaleFrame">
     <example xml:lang="en">Everest is 8,848m HIGH</example>
