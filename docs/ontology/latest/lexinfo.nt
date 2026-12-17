@@ -3699,7 +3699,7 @@ _:nf585dfc8d3084747802a0274dddc083cb265 <http://www.w3.org/1999/02/22-rdf-syntax
 <http://www.lexinfo.net/ontology/3.0/lexinfo#coordinatingConjunction> <http://www.w3.org/2000/01/rdf-schema#label> "emendiozko juntagailu"@eu .
 <http://www.lexinfo.net/ontology/3.0/lexinfo#AdjectivePOS> <http://www.w3.org/2000/01/rdf-schema#label> "прилагательное"@ru .
 <http://www.lexinfo.net/ontology/3.0/lexinfo#pronoun> <http://www.w3.org/2000/01/rdf-schema#label> "займеннік"@be .
-<http://www.lexinfo.net/ontology/3.0/lexinfo> <http://www.w3.org/2002/07/owl#priorVersion> <http://www.lexinfo.net/ontology/3.0/lexinfo> .
+<http://www.lexinfo.net/ontology/3.0/lexinfo> <http://www.w3.org/2002/07/owl#priorVersion> <http://www.lexinfo.net/ontology/3.0.0/lexinfo> .
 <http://www.lexinfo.net/ontology/3.0/lexinfo#Letter> <http://www.w3.org/2000/01/rdf-schema#label> "burts"@lv .
 <http://www.lexinfo.net/ontology/3.0/lexinfo#VerbPOS> <http://www.w3.org/2000/01/rdf-schema#label> "verbo"@es .
 <http://www.lexinfo.net/ontology/3.0/lexinfo#dativeCase> <http://purl.org/dc/terms/replaces> <http://www.lexinfo.net/ontology/2.0/lexinfo#dativeCase> .

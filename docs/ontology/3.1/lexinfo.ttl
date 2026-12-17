@@ -4874,7 +4874,7 @@ Note: moved to lexeme element from being an independent element; note that this 
         <http://www.w3.org/ns/lemon/ontolex>,
         <http://www.w3.org/ns/lemon/synsem>,
         <http://www.w3.org/ns/lemon/vartrans> ;
-    owl:priorVersion <http://www.lexinfo.net/ontology/3.0/lexinfo> ;
+    owl:priorVersion <http://www.lexinfo.net/ontology/3.0.0/lexinfo> ;
     owl:versionIRI <http://www.lexinfo.net/ontology/3.1/lexinfo> ;
     owl:versionInfo "3.1" .
 

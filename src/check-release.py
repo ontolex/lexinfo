@@ -7,15 +7,20 @@ Checks run by CI on every pull request and push:
    added or deprecated (owl:deprecated true) but never removed or renamed.
 3. Immutability: published releases under docs/ontology/<version>/ are frozen.
    A change may only add a new release directory or update docs/ontology/latest/.
+4. Namespace: docs/ontology/3.0/, which the namespace resolves to, is a copy of
+   the newest 3.x release.
 
     python src/check-release.py [--base origin/master] [--release VERSION]
 
---release VERSION allows (re)writing docs/ontology/VERSION/, which only the
-release workflow's pull request should do.
+--release VERSION allows (re)writing docs/ontology/VERSION/ and, for a 3.x
+release, docs/ontology/3.0/, which only the release workflow's pull request
+should do.
 """
 from rdflib import Graph, RDF, OWL, Literal
 import argparse
+import filecmp
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -93,12 +98,24 @@ def check_frozen(base, release):
         top = rel.split("/")[0] if "/" in rel else None
         if top == "latest" or (release and top == release):
             continue
+        if release and release.startswith("3.") and top == "3.0":
+            continue
         if status.startswith("A") and top is not None:
             existing = subprocess.run(["git", "ls-tree", "-d", "--name-only", base, PUBLISHED + top],
                                       capture_output=True, text=True).stdout.strip()
             if not existing:
                 continue  # a new release directory
         errors.append("%s is part of a published release and must not change (%s)" % (path, status))
+
+
+def check_namespace():
+    versions = [d for d in os.listdir(PUBLISHED) if re.fullmatch(r"3(\.\d+)+", d) and d != "3.0"]
+    newest = max(versions, key=lambda v: [int(n) for n in v.split(".")])
+    ours, theirs = PUBLISHED + "3.0", PUBLISHED + newest
+    names = sorted(set(os.listdir(ours)) | set(os.listdir(theirs)))
+    _, differ, missing = filecmp.cmpfiles(ours, theirs, names, shallow=False)
+    if differ or missing:
+        errors.append("%s must be a copy of %s; these differ: %s" % (ours, theirs, ", ".join(differ + missing)))
 
 
 def main():
@@ -111,6 +128,7 @@ def main():
     built = check_build()
     check_compat(built)
     check_frozen(args.base, args.release)
+    check_namespace()
     if errors:
         for e in errors:
             print("::error::" + e)
