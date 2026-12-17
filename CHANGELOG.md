@@ -6,6 +6,8 @@ frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo`.
 
 ## [Unreleased]
 
+## [3.1] - 2026-12-17
+
 ### Added
 
 - `lookupForm` term type, for variants that let an entry be found by search (#44, #45)
@@ -19,14 +21,23 @@ frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo`.
   `pmi2`, `pmi3`, `pmiLogFreq`, `dice`, `logDice`, `minSensitivity`, `logLikelihood`, `tScore`,
   `chi2`, `support`, `lift` and `conviction` (#50)
 - Segmentation units `tokens`, `types` and `sentences` for `frac:unit` (#50)
+- `reliabilityCode` usage with the IATE reliability codes `downgradedReliability`,
+  `reliabilityNotVerified`, `minimumReliability`, `reliable` and `veryReliable` (#46)
+- `LinguisticCategory`, the superclass of all classes of values, such as `PartOfSpeech` and `Case` (#1)
 
 ### Changed
 
 - `verbFormMood` and `mood` are combined into `mood`, and `VerbFormMood` into `Mood` (#39, #40)
+- `head` is defined as the syntactic head of a phrase (#41)
+- The conceptual relations `relatedTerm`, `holonymTerm`, `meronymTerm` and their sub-properties are
+  defined in terms of concepts, and `relatedTerm`, `holonymTerm`, `meronymTerm`, `associativeRelation`
+  and `coordinateConcept` are labelled "related", "holonym", "meronym", "association" and
+  "cohyponym" (#2)
 
 ### Deprecated
 
 - `verbFormMood` and `VerbFormMood`, replaced by `mood` and `Mood`
+- `confidence`, replaced by `ontolex:confidence` from the OntoLex core model (#49)
 
 ### Release process
 
@@ -46,5 +57,6 @@ LexInfo 3.0 that had been published on lexinfo.net (last deployed in September 2
   `infinitiveStem`, `obliqueStem`, `pastParticipleStem`, `pastStem`, `perfectStem`,
   `presentStem`, `strongStem`, `thirdStem` and `weakStem` (#47, #48)
 
-[Unreleased]: https://github.com/ontolex/lexinfo/compare/v3.0...HEAD
+[Unreleased]: https://github.com/ontolex/lexinfo/compare/v3.1...HEAD
+[3.1]: https://github.com/ontolex/lexinfo/releases/tag/v3.1
 [3.0]: https://github.com/ontolex/lexinfo/releases/tag/v3.0
