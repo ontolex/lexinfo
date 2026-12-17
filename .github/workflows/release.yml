@@ -70,7 +70,7 @@ jobs:
             cp -r "$OUT" docs/ontology/latest
           fi
           # Restore master's data files; only the build output goes in the PR
-          rm -rf data && git checkout HEAD -- data
+          git restore --source=HEAD --staged --worktree data
 
       - name: Check
         run: python src/check-release.py --base origin/master --release "$VERSION"
