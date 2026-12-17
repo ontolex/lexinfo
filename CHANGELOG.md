@@ -6,6 +6,8 @@ frozen, at `http://www.lexinfo.net/ontology/<version>/lexinfo`.
 
 ## [Unreleased]
 
+## [3.1] - 2026-12-17
+
 ### Added
 
 - `lookupForm` term type, for variants that let an entry be found by search (#44, #45)
@@ -55,5 +57,6 @@ LexInfo 3.0 that had been published on lexinfo.net (last deployed in September 2
   `infinitiveStem`, `obliqueStem`, `pastParticipleStem`, `pastStem`, `perfectStem`,
   `presentStem`, `strongStem`, `thirdStem` and `weakStem` (#47, #48)
 
-[Unreleased]: https://github.com/ontolex/lexinfo/compare/v3.0...HEAD
+[Unreleased]: https://github.com/ontolex/lexinfo/compare/v3.1...HEAD
+[3.1]: https://github.com/ontolex/lexinfo/releases/tag/v3.1
 [3.0]: https://github.com/ontolex/lexinfo/releases/tag/v3.0
