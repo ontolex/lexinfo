@@ -2088,6 +2088,12 @@ He is happy/*happy is him"""@en ;
             owl:hasValue :unclassifiedParticle ;
             owl:onProperty :partOfSpeech ] .
 
+:VerbFormMood a owl:Class ;
+    rdfs:label "verb form mood"@en ;
+    terms:isReplacedBy :Mood ;
+    owl:deprecated true ;
+    owl:equivalentClass :Mood .
+
 :VerbPhrase a owl:Class ;
     rdfs:label "verb phrase"@en ;
     rdfs:subClassOf ontolex:MultiWordExpression ;
@@ -2106,6 +2112,11 @@ He is happy/*happy is him"""@en ;
     rdfs:label "zero morph"@en ;
     rdfs:comment "A zero morph is a morph, consisting of no phonetic form, that is proposed in some analyses as an allomorph of a morpheme that is ordinarily realized by a morph having some phonetic form (as defined by the SIL Glossary of Linguistic Terms, https://glossary.sil.org/term/zero-morph). Examples include the English plural sheep along with the singular sheep."@en ;
     rdfs:subClassOf ontolex:Affix .
+
+:abandonedTerm a :NormativeAuthorization,
+        owl:Thing ;
+    rdfs:label "abandoned term"@en ;
+    rdfs:comment "A term that was proposed but not adopted in the end"@en .
 
 :abbreviatedForm a :AbbreviatedForm,
         :TermType,
@@ -2490,9 +2501,14 @@ He is happy/*happy is him"""@en ;
     rdfs:range :Aspect ;
     rdfs:subPropertyOf :morphosyntacticProperty .
 
+:associationConfidence a owl:DatatypeProperty ;
+    rdfs:label "association confidence"@en ;
+    rdfs:comment "For an association rule from x to y, the proportion of contexts containing x that also contain y: f(xy) / f(x). Asymmetric, so the collocation must identify its head x."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :associativeRelation a owl:ObjectProperty,
         owl:SymmetricProperty ;
-    rdfs:label "associative relation"@en ;
+    rdfs:label "association"@en ;
     terms:replaces lexinfo2:associativeRelation ;
     rdfs:comment "A relation between two concepts having a non-hierarchical thematic connection by virtue of experience."@en ;
     rdfs:domain ontolex:LexicalSense ;
@@ -2597,6 +2613,11 @@ He is happy/*happy is him"""@en ;
     terms:replaces lexinfo2:cessative ;
     rdfs:comment "Aspect that expresses the cessation of an event or state."@en .
 
+:chi2 a owl:DatatypeProperty ;
+    rdfs:label "chi-square"@en ;
+    rdfs:comment "Pearson's chi-square test statistic for the independence of two words, computed from their 2×2 contingency table: N (O11 O22 - O12 O21)² / ((O11 + O12)(O11 + O21)(O12 + O22)(O21 + O22))."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :clippedTerm a :AbbreviatedForm,
         :TermType,
         owl:Thing ;
@@ -2682,11 +2703,15 @@ He is happy/*happy is him"""@en ;
     terms:replaces lexinfo2:compound ;
     rdfs:comment "A lexical unit that combines two or sometimes more different words, frequently such that the sense of the new lexical unit is not clearly derivable from the combination of its parts."@en .
 
-:conditional a :VerbFormMood,
+:conditional a :Mood,
         owl:Thing ;
     rdfs:label "conditional"@en ;
     terms:replaces lexinfo2:conditional ;
     rdfs:comment "A conditional relation is a logical relation in which the illocutionary act employing one of a pair of propositions is expressed or implied to be true or in force if the other proposition is true."@en .
+
+:conditionalMoodForm a owl:ObjectProperty ;
+    rdfs:label "conditional mood form"@en ;
+    rdfs:subPropertyOf :formMoodVariant .
 
 :conjunction a :PartOfSpeech,
         owl:Thing ;
@@ -2736,8 +2761,13 @@ He is happy/*happy is him"""@en ;
     terms:replaces lexinfo2:contraction ;
     rdfs:comment "A lexical unit formed by a shortening of a word, syllable, or word group by omission of a sound or letter."@en .
 
+:conviction a owl:DatatypeProperty ;
+    rdfs:label "conviction"@en ;
+    rdfs:comment "For an association rule from x to y, the ratio of the expected frequency of x occurring without y, if they were independent, to the observed frequency of such errors: (1 - f(y) / N) / (1 - f(xy) / f(x))."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :coordinateConcept a owl:ObjectProperty ;
-    rdfs:label "coordinate concept"@en ;
+    rdfs:label "cohyponym"@en ;
     terms:replaces lexinfo2:coordinateConcept ;
     rdfs:comment "A subordinate concept having the same nearest superordinate concept and same criterion of subdivision as some other concept in a given concept system."@en ;
     rdfs:domain ontolex:LexicalSense ;
@@ -2848,6 +2878,11 @@ He is happy/*happy is him"""@en ;
     rdfs:label "dialect register"@en ;
     terms:replaces lexinfo2:dialectRegister .
 
+:dice a owl:DatatypeProperty ;
+    rdfs:label "Dice coefficient"@en ;
+    rdfs:comment "Twice the number of co-occurrences of two words divided by the sum of their frequencies: 2 f(xy) / (f(x) + f(y))."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :directCase a :Case,
         owl:Thing ;
     rdfs:label "direct case"@en ;
@@ -2861,6 +2896,11 @@ He is happy/*happy is him"""@en ;
     rdfs:label "domain"@en ;
     rdfs:comment "usage marker which identifies the specialized field of knowledge in which a lexical unit is mainly used"@en ;
     rdfs:subPropertyOf ontolex:usage .
+
+:downgradedReliability a :ReliabilityCode,
+        owl:Thing ;
+    rdfs:label "downgraded reliability"@en ;
+    rdfs:comment "The record has been downgraded prior to deletion (IATE reliability code 0)."@en .
 
 :dual a :Number,
         owl:Thing ;
@@ -3150,10 +3190,14 @@ He is happy/*happy is him"""@en ;
     rdfs:subPropertyOf :clausalArg,
         synsem:synArg .
 
-:gerundive a :VerbFormMood,
+:gerundive a :Mood,
         owl:Thing ;
     rdfs:label "gerundive"@en ;
     terms:replaces lexinfo2:gerundive .
+
+:gerundiveMoodForm a owl:ObjectProperty ;
+    rdfs:label "gerundive mood form"@en ;
+    rdfs:subPropertyOf :formMoodVariant .
 
 :gloss a owl:ObjectProperty ;
     rdfs:label "gloss"@en ;
@@ -3166,6 +3210,11 @@ In 1951: Any editorial comment."""@en ;
     rdfs:label "hint"@en ;
     rdfs:comment "usage marker which cannot be classified otherwise"@en ;
     rdfs:subPropertyOf ontolex:usage .
+
+:historicalTerm a :NormativeAuthorization,
+        owl:Thing ;
+    rdfs:label "historical term"@en ;
+    rdfs:comment "A term no longer in use"@en .
 
 :homograph a owl:ObjectProperty,
         owl:SymmetricProperty ;
@@ -3211,7 +3260,6 @@ In 1951: Any editorial comment."""@en ;
     rdfs:subPropertyOf :formCaseVariant .
 
 :imperative a :Mood,
-        :VerbFormMood,
         owl:Thing ;
     rdfs:label "imperative"@en ;
     terms:replaces lexinfo2:imperative ;
@@ -3264,7 +3312,6 @@ In 1951: Any editorial comment."""@en ;
     rdfs:comment "Value related to an entity in a situation where the identification of this entity is not clear cut."@en .
 
 :indicative a :Mood,
-        :VerbFormMood,
         owl:Thing ;
     rdfs:label "indicative"@en ;
     terms:replaces lexinfo2:indicative ;
@@ -3291,11 +3338,15 @@ In 1951: Any editorial comment."""@en ;
     rdfs:label "inessive case form"@en ;
     rdfs:subPropertyOf :formCaseVariant .
 
-:infinitive a :VerbFormMood,
+:infinitive a :Mood,
         owl:Thing ;
     rdfs:label "infinitive"@en ;
     terms:replaces lexinfo2:infinitive ;
     rdfs:comment "Mood cited as unmarked or base form."@en .
+
+:infinitiveMoodForm a owl:ObjectProperty ;
+    rdfs:label "infinitive mood form"@en ;
+    rdfs:subPropertyOf :formMoodVariant .
 
 :infinitiveStem a :BaseType,
         owl:Thing ;
@@ -3400,6 +3451,11 @@ In 1951: Any editorial comment."""@en ;
     terms:replaces lexinfo2:legalTerm ;
     rdfs:comment "A term that is legally defined and used in legally binding documents."@en .
 
+:lift a owl:DatatypeProperty ;
+    rdfs:label "lift"@en ;
+    rdfs:comment "For an association rule between two words, how many times more often they occur together than expected if they were statistically independent: f(xy) N / (f(x) f(y)). Also known as interest."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :locativeCase a :Case,
         owl:Thing ;
     rdfs:label "locative case"@en ;
@@ -3410,11 +3466,26 @@ In 1951: Any editorial comment."""@en ;
     rdfs:label "locative case form"@en ;
     rdfs:subPropertyOf :formCaseVariant .
 
+:logDice a owl:DatatypeProperty ;
+    rdfs:label "logDice"@en ;
+    rdfs:comment "14 plus the binary logarithm of the Dice coefficient: 14 + log2(2 f(xy) / (f(x) + f(y))) (Rychlý 2008)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:logLikelihood a owl:DatatypeProperty ;
+    rdfs:label "log-likelihood"@en ;
+    rdfs:comment "The log-likelihood ratio test statistic (G²) for the independence of two words, computed from their contingency table of observed and expected frequencies (Dunning 1993)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :logicalExpression a :TermType,
         owl:Thing ;
     rdfs:label "logical expression"@en ;
     terms:replaces lexinfo2:logicalExpression ;
     rdfs:comment "An expression used to represent a concept based on mathematical or logical relations, such as statements of inequality, set relationships, boolean operations, and the like."@en .
+
+:lookupForm a :TermType,
+        owl:Thing ;
+    rdfs:label "lookup form"@en ;
+    rdfs:comment "a variant form such as a term or spelling variation to enable the entry to be found by search"@en .
 
 :masculine a :Gender,
         owl:Thing ;
@@ -3443,6 +3514,16 @@ In 1951: Any editorial comment."""@en ;
     terms:replaces lexinfo2:middleVoice ;
     rdfs:comment "Value for middle voice that expresses that the subject is both the agent and object, or that the subject is separate from the agent or that the receiver is the agent him/herself."@en .
 
+:minSensitivity a owl:DatatypeProperty ;
+    rdfs:label "minimum sensitivity"@en ;
+    rdfs:comment "The smaller of the two relative frequencies of a pair of words: min(f(xy) / f(x), f(xy) / f(y)) (Pedersen 1998)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:minimumReliability a :ReliabilityCode,
+        owl:Thing ;
+    rdfs:label "minimum reliability"@en ;
+    rdfs:comment "The record has minimum reliability (IATE reliability code 2)."@en .
+
 :modern a :Dating,
         owl:Thing ;
     rdfs:label "modern"@en ;
@@ -3454,46 +3535,6 @@ In 1951: Any editorial comment."""@en ;
     terms:replaces lexinfo2:modificationType ;
     rdfs:comment "Refers to the prenominal or postnominal positions of determiners which distinguish different forms."@en ;
     rdfs:range :ModificationType ;
-    rdfs:subPropertyOf :morphosyntacticProperty .
-
-:mood a owl:ObjectProperty ;
-    rdfs:label "лад дзеяслова"@be,
-        "Наклонение"@bg,
-        "mode"@ca,
-        "slovesný způsob"@cs,
-        "modus"@da,
-        "Modus"@de,
-        "έγκλιση"@el,
-        "mood"@en,
-        "modo gramatical"@es,
-        "Kõneviis"@et,
-        "modu gramatikal"@eu,
-        "tapaluokka"@fi,
-        "mode"@fr,
-        "modo gramatical"@gl,
-        "מודוס"@he,
-        "igemód"@hu,
-        "Hættir sagna"@is,
-        "modo"@it,
-        "Nuosaka"@lt,
-        "gramatiskā izteiksme"@lv,
-        "глаголски начин"@mk,
-        "grammatisk modus"@nb,
-        "wijs"@nl,
-        "Modus"@nn,
-        "tryb"@pl,
-        "modo verbal"@pt,
-        "mod al verbului"@ro,
-        "наклонение глагола"@ru,
-        "slovesný spôsob"@sk,
-        "Glagolski naklon"@sl,
-        "Format e shtjelluara të foljes"@sq,
-        "глаголски начин"@sr,
-        "modus"@sv,
-        "способи дієслів"@uk ;
-    terms:replaces lexinfo2:mood ;
-    rdfs:comment "In TEI: contains information about the grammatical mood of verbs (e.g. indicative, subjunctive, imperative)."@en ;
-    rdfs:range :Mood ;
     rdfs:subPropertyOf :morphosyntacticProperty .
 
 :morphologicalElement a :TermElement,
@@ -3772,7 +3813,7 @@ Note: moved to lexeme element from being an independent element; note that this 
     terms:replaces lexinfo2:partNumber ;
     rdfs:comment "A unique alphanumeric designation assigned to an object in a manufacturing system."@en .
 
-:participle a :VerbFormMood,
+:participle a :Mood,
         owl:Thing ;
     rdfs:label "participle"@en ;
     terms:replaces lexinfo2:participle ;
@@ -3785,6 +3826,10 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:domain ontolex:LexicalEntry ;
     rdfs:range ontolex:LexicalEntry ;
     rdfs:subPropertyOf :derivedForm .
+
+:participleMoodForm a owl:ObjectProperty ;
+    rdfs:label "participle mood form"@en ;
+    rdfs:subPropertyOf :formMoodVariant .
 
 :particle a :PartOfSpeech,
         owl:Thing ;
@@ -3918,6 +3963,26 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:label "plural number form"@en ;
     terms:replaces lexinfo2:pluralNumberForm ;
     rdfs:subPropertyOf :formNumberVariant .
+
+:pmi a owl:DatatypeProperty ;
+    rdfs:label "pointwise mutual information"@en ;
+    rdfs:comment "The binary logarithm of the ratio between the observed and expected co-occurrence frequency of two words: log2(f(xy) N / (f(x) f(y))), where N is the size of the corpus. Also known as MI-score or association ratio (Church and Hanks 1990)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:pmi2 a owl:DatatypeProperty ;
+    rdfs:label "PMI² score"@en ;
+    rdfs:comment "A variant of pointwise mutual information that squares the co-occurrence frequency to reduce the bias towards rare words: log2(f(xy)² N / (f(x) f(y)))."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:pmi3 a owl:DatatypeProperty ;
+    rdfs:label "PMI³ score"@en ;
+    rdfs:comment "A variant of pointwise mutual information that cubes the co-occurrence frequency to reduce the bias towards rare words: log2(f(xy)³ N / (f(x) f(y))) (Daille 1994)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:pmiLogFreq a owl:DatatypeProperty ;
+    rdfs:label "PMI.log-f"@en ;
+    rdfs:comment "Pointwise mutual information multiplied by the logarithm of the co-occurrence frequency: log2(f(xy) N / (f(x) f(y))) × log f(xy). Also known as salience."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
 
 :positive a :Degree,
         owl:Thing ;
@@ -4072,6 +4137,11 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:comment "The representation of the manner by which a term or word is articulated."@en ;
     rdfs:subPropertyOf ontolex:representation .
 
+:proposedTerm a :NormativeAuthorization,
+        owl:Thing ;
+    rdfs:label "proposed term"@en ;
+    rdfs:comment "A term that has been proposed but not yet adopted"@en .
+
 :proverb a :TermType,
         owl:Thing ;
     rdfs:label "proverb"@en ;
@@ -4155,6 +4225,28 @@ Note: moved to lexeme element from being an independent element; note that this 
     terms:replaces lexinfo2:regulatedTerm ;
     rdfs:comment "A term defined by law or government regulation."@en .
 
+:relFreq a owl:DatatypeProperty ;
+    rdfs:label "relative frequency"@en ;
+    rdfs:comment "The number of co-occurrences of a word x and its collocate y divided by the number of occurrences of x: f(xy) / f(x). Asymmetric, so the collocation must identify its head x."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
+:reliabilityCode a owl:ObjectProperty ;
+    rdfs:label "reliability code"@en ;
+    rdfs:comment "An indication of how reliable the information in a record, such as a term entry, is, following the reliability codes of IATE."@en ;
+    rdfs:range :ReliabilityCode ;
+    rdfs:seeAlso <https://iate.europa.eu/assets/handbook.pdf> ;
+    rdfs:subPropertyOf ontolex:usage .
+
+:reliabilityNotVerified a :ReliabilityCode,
+        owl:Thing ;
+    rdfs:label "reliability not verified"@en ;
+    rdfs:comment "The reliability of the record has not been verified (IATE reliability code 1)."@en .
+
+:reliable a :ReliabilityCode,
+        owl:Thing ;
+    rdfs:label "reliable"@en ;
+    rdfs:comment "The record is reliable (IATE reliability code 3)."@en .
+
 :romanization a owl:DatatypeProperty ;
     rdfs:label "romanization"@en ;
     terms:replaces lexinfo2:romanization ;
@@ -4196,6 +4288,11 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:label "sense translation"@en ;
     rdfs:comment "A label for this sense in another language"@en ;
     rdfs:subPropertyOf skos:definition .
+
+:sentences a :SegmentationUnit,
+        owl:Thing ;
+    rdfs:label "sentences"@en ;
+    rdfs:comment "Sentences of a text."@en .
 
 :setPhrase a :TermType,
         owl:Thing ;
@@ -4291,7 +4388,6 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:comment "Stem allomorph in the strong grade of an alternation between stems, such as consonant gradation (e.g. Finnish katu 'street', with strong grade -t-)."@en .
 
 :subjunctive a :Mood,
-        :VerbFormMood,
         owl:Thing ;
     rdfs:label "subjunctive"@en ;
     terms:replaces lexinfo2:subjunctive ;
@@ -4384,6 +4480,20 @@ Note: moved to lexeme element from being an independent element; note that this 
     terms:replaces lexinfo2:supersededTerm ;
     rdfs:comment "A term that is no longer preferred or admitted."@en .
 
+:supine a :Mood,
+        owl:Thing ;
+    rdfs:label "supine"@en ;
+    rdfs:comment "A verbal noun used in some languages, such as Latin, after certain verbs."@en .
+
+:supineMoodForm a owl:ObjectProperty ;
+    rdfs:label "supine mood form"@en ;
+    rdfs:subPropertyOf :formMoodVariant .
+
+:support a owl:DatatypeProperty ;
+    rdfs:label "support"@en ;
+    rdfs:comment "For an association rule between two words, the proportion of contexts in which both occur: f(xy) / N."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
+
 :syllable a :TermElement,
         owl:Thing ;
     rdfs:label "syllable"@en ;
@@ -4441,6 +4551,11 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf vartrans:senseRel .
+
+:tScore a owl:DatatypeProperty ;
+    rdfs:label "t-score"@en ;
+    rdfs:comment "Student's t test statistic for the co-occurrence of two words: (f(xy) - f(x) f(y) / N) / √f(xy) (Church et al. 1991)."@en ;
+    rdfs:subPropertyOf <http://www.w3.org/ns/lemon/frac#cScore> .
 
 :tabooRegister a :Register,
         owl:Thing ;
@@ -4544,6 +4659,11 @@ Note: moved to lexeme element from being an independent element; note that this 
     rdfs:label "third stem"@en ;
     rdfs:comment "Stem of a Latin verb found in the supine and the perfect passive participle, and from which the future active participle and many derivatives are formed (e.g. Latin rupt- in ruptum)."@en .
 
+:tokens a :SegmentationUnit,
+        owl:Thing ;
+    rdfs:label "tokens"@en ;
+    rdfs:comment "Units of text as delimited by tokenization, such as words and punctuation marks, counted with repetition."@en .
+
 :transcribedForm a :TermType,
         owl:Thing ;
     rdfs:label "transcribed form"@en ;
@@ -4589,6 +4709,11 @@ Note: moved to lexeme element from being an independent element; note that this 
 :trialNumberForm a owl:ObjectProperty ;
     rdfs:label "trial number form"@en ;
     rdfs:subPropertyOf :formNumberVariant .
+
+:types a :SegmentationUnit,
+        owl:Thing ;
+    rdfs:label "types"@en ;
+    rdfs:comment "Distinct tokens, counted once however often they occur."@en .
 
 :unaccomplished a :Aspect,
         owl:Thing ;
@@ -4647,10 +4772,14 @@ Note: moved to lexeme element from being an independent element; note that this 
 
 :verbFormMood a owl:ObjectProperty ;
     rdfs:label "verb form mood"@en ;
-    terms:replaces lexinfo2:verbFormMood ;
-    rdfs:comment "One of a set of distinctive forms that are used to signal modality. Modality is a facet of illocutionary point or general intent of a speaker, or a speaker's degree of commitment to the expressed proposition's believability, obligatoriness, desirability or reality."@en ;
-    rdfs:range :VerbFormMood ;
-    rdfs:subPropertyOf :morphosyntacticProperty .
+    terms:isReplacedBy :mood ;
+    owl:deprecated true ;
+    owl:equivalentProperty :mood .
+
+:veryReliable a :ReliabilityCode,
+        owl:Thing ;
+    rdfs:label "very reliable"@en ;
+    rdfs:comment "The record is very reliable (IATE reliability code 4)."@en .
 
 :vocativeCase a :Case,
         owl:Thing ;
@@ -4732,7 +4861,7 @@ Note: moved to lexeme element from being an independent element; note that this 
     terms:creator <http://john.mccr.ae/> ;
     terms:description "An ontology of types, values and properties to be used with the OntoLex-Lemon model"@en ;
     terms:issued "2010-11-22"^^xsd:date ;
-    terms:modified "2026-09-29"^^xsd:date ;
+    terms:modified "2026-12-17"^^xsd:date ;
     terms:publisher <http://john.mccr.ae/> ;
     terms:rights <https://creativecommons.org/licenses/by/4.0/>,
         "Copyright 2020 W3C OntoLex Community Group"@en ;
@@ -4745,9 +4874,9 @@ Note: moved to lexeme element from being an independent element; note that this 
         <http://www.w3.org/ns/lemon/ontolex>,
         <http://www.w3.org/ns/lemon/synsem>,
         <http://www.w3.org/ns/lemon/vartrans> ;
-    owl:priorVersion <http://www.lexinfo.net/ontology/2.0/lexinfo> ;
-    owl:versionIRI <http://www.lexinfo.net/ontology/3.0/lexinfo> ;
-    owl:versionInfo "3.0" .
+    owl:priorVersion <http://www.lexinfo.net/ontology/3.0/lexinfo> ;
+    owl:versionIRI <http://www.lexinfo.net/ontology/3.1/lexinfo> ;
+    owl:versionInfo "3.1" .
 
 :AccusativePostPositiveArg rdfs:subClassOf :PostPositiveArg ;
     owl:equivalentClass [ owl:intersectionOf ( :PostPositiveArg [ a owl:Restriction ;
@@ -5639,7 +5768,10 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :confidence a owl:DatatypeProperty ;
     rdfs:label "confidence"@en ;
-    rdfs:comment "The confidence in a given relationship."@en .
+    terms:isReplacedBy ontolex:confidence ;
+    rdfs:comment "The confidence in a given relationship. Deprecated: use ontolex:confidence, which OntoLex now defines in its core model."@en ;
+    owl:deprecated true ;
+    owl:equivalentProperty ontolex:confidence .
 
 :coordinatingConjunction a :PartOfSpeech,
         owl:Thing ;
@@ -6179,7 +6311,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "member holonym"@en ;
     terms:replaces lexinfo2:memberHolonym ;
-    rdfs:comment "Indicates the object is a member of this"@en ;
+    rdfs:comment "Indicates that the referenced concept is a member of this concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :holonymTerm ;
@@ -6189,7 +6321,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "member meronym"@en ;
     terms:replaces lexinfo2:memberMeronym ;
-    rdfs:comment "Indicates this is an element of the other"@en ;
+    rdfs:comment "Indicates that this concept is a member of another concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :meronymTerm ;
@@ -6271,7 +6403,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "part holonym"@en ;
     terms:replaces lexinfo2:partHolonym ;
-    rdfs:comment "Indicates a part of this object"@en ;
+    rdfs:comment "Indicates that the referenced concept is a component of this concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :holonymTerm ;
@@ -6281,7 +6413,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "part meronym"@en ;
     terms:replaces lexinfo2:partMeronym ;
-    rdfs:comment "Indicates this a component of the other concept"@en ;
+    rdfs:comment "Indicates that this concept is a component of another concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :meronymTerm ;
@@ -6841,7 +6973,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "substance holonym"@en ;
     terms:replaces lexinfo2:substanceHolonym ;
-    rdfs:comment "Indicates what this is composed of"@en ;
+    rdfs:comment "Indicates that the referenced concept is a substance that this concept is composed of"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :holonymTerm ;
@@ -6851,7 +6983,7 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         owl:TransitiveProperty ;
     rdfs:label "substance meronym"@en ;
     terms:replaces lexinfo2:substanceMeronym ;
-    rdfs:comment "Indicates this is a substance that composes the other"@en ;
+    rdfs:comment "Indicates that this concept is a substance that composes another concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :meronymTerm ;
@@ -7073,6 +7205,46 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
     rdfs:subPropertyOf :object,
         synsem:synArg .
 
+:mood a owl:ObjectProperty ;
+    rdfs:label "лад дзеяслова"@be,
+        "Наклонение"@bg,
+        "mode"@ca,
+        "slovesný způsob"@cs,
+        "modus"@da,
+        "Modus"@de,
+        "έγκλιση"@el,
+        "mood"@en,
+        "modo gramatical"@es,
+        "Kõneviis"@et,
+        "modu gramatikal"@eu,
+        "tapaluokka"@fi,
+        "mode"@fr,
+        "modo gramatical"@gl,
+        "מודוס"@he,
+        "igemód"@hu,
+        "Hættir sagna"@is,
+        "modo"@it,
+        "Nuosaka"@lt,
+        "gramatiskā izteiksme"@lv,
+        "глаголски начин"@mk,
+        "grammatisk modus"@nb,
+        "wijs"@nl,
+        "Modus"@nn,
+        "tryb"@pl,
+        "modo verbal"@pt,
+        "mod al verbului"@ro,
+        "наклонение глагола"@ru,
+        "slovesný spôsob"@sk,
+        "Glagolski naklon"@sl,
+        "Format e shtjelluara të foljes"@sq,
+        "глаголски начин"@sr,
+        "modus"@sv,
+        "способи дієслів"@uk ;
+    terms:replaces lexinfo2:mood ;
+    rdfs:comment "One of a set of distinctive forms that are used to signal modality. Modality is a facet of illocutionary point or general intent of a speaker, or a speaker's degree of commitment to the expressed proposition's believability, obligatoriness, desirability or reality."@en ;
+    rdfs:range :Mood ;
+    rdfs:subPropertyOf :morphosyntacticProperty .
+
 :partitiveRelation a owl:ObjectProperty,
         owl:TransitiveProperty ;
     rdfs:label "partitive relation"@en ;
@@ -7108,9 +7280,9 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :relatedTerm a owl:ObjectProperty,
         owl:SymmetricProperty ;
-    rdfs:label "related term"@en ;
+    rdfs:label "related"@en ;
     terms:replaces lexinfo2:relatedTerm ;
-    rdfs:comment "A term connected to another term by a coordinate or associative relation."@en ;
+    rdfs:comment "A concept connected to another concept by a coordinate or associative relation."@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf vartrans:senseRel .
@@ -7215,7 +7387,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :Dating a owl:Class ;
     rdfs:label "dating"@en ;
-    terms:replaces lexinfo2:Dating .
+    terms:replaces lexinfo2:Dating ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :DitransitiveFrame a owl:Class ;
     rdfs:label "ditransitive frame"@en,
@@ -7236,7 +7409,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :Finiteness a owl:Class ;
     rdfs:label "finiteness"@en ;
-    terms:replaces lexinfo2:Finiteness .
+    terms:replaces lexinfo2:Finiteness ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :InterrogativeInfinitiveFrame a owl:Class ;
     rdfs:label "interrogative infinitive frame"@en ;
@@ -7250,7 +7424,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :Negative a owl:Class ;
     rdfs:label "negative"@en ;
-    terms:replaces lexinfo2:Negative .
+    terms:replaces lexinfo2:Negative ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Preposition a owl:Class ;
     rdfs:label "прыназоўнік"@be,
@@ -7297,7 +7472,11 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :ReferentType a owl:Class ;
     rdfs:label "referent type"@en ;
-    terms:replaces lexinfo2:ReferentType .
+    terms:replaces lexinfo2:ReferentType ;
+    rdfs:subClassOf :LinguisticCategory .
+
+:SegmentationUnit a owl:Class ;
+    rdfs:label "segmentation unit"@en .
 
 :SubjectControl a owl:Class ;
     rdfs:label "subject control"@en ;
@@ -7321,12 +7500,6 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 :formDegreeVariant a owl:ObjectProperty ;
     rdfs:label "form degree variant"@en ;
     terms:replaces lexinfo2:formDegreeVariant ;
-    rdfs:domain ontolex:Form ;
-    rdfs:range ontolex:Form .
-
-:formMoodVariant a owl:ObjectProperty ;
-    rdfs:label "form mood variant"@en ;
-    terms:replaces lexinfo2:formMoodVariant ;
     rdfs:domain ontolex:Form ;
     rdfs:range ontolex:Form .
 
@@ -7365,11 +7538,13 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "životnosť"@sk,
         "Animacitet"@sv,
         "назви істот і неістот"@uk ;
-    terms:replaces lexinfo2:Animacy .
+    terms:replaces lexinfo2:Animacy ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Cliticness a owl:Class ;
     rdfs:label "cliticness"@en ;
-    terms:replaces lexinfo2:Cliticness .
+    terms:replaces lexinfo2:Cliticness ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Control a owl:Class ;
     rdfs:label "control"@en ;
@@ -7379,7 +7554,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :Degree a owl:Class ;
     rdfs:label "degree"@en ;
-    terms:replaces lexinfo2:Degree .
+    terms:replaces lexinfo2:Degree ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Frequency a owl:Class ;
     rdfs:label "Частата"@be,
@@ -7410,7 +7586,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "frekvenca"@sl,
         "фреквенција"@sr,
         "Частота події"@uk ;
-    terms:replaces lexinfo2:Frequency .
+    terms:replaces lexinfo2:Frequency ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :ImpersonalFrame a owl:Class ;
     rdfs:label "impersonal frame"@en ;
@@ -7433,44 +7610,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :ModificationType a owl:Class ;
     rdfs:label "modification type"@en ;
-    terms:replaces lexinfo2:ModificationType .
-
-:Mood a owl:Class ;
-    rdfs:label "лад дзеяслова"@be,
-        "Наклонение"@bg,
-        "mode"@ca,
-        "slovesný způsob"@cs,
-        "modus"@da,
-        "Modus"@de,
-        "έγκλιση"@el,
-        "mood"@en,
-        "modo gramatical"@es,
-        "Kõneviis"@et,
-        "modu gramatikal"@eu,
-        "tapaluokka"@fi,
-        "mode"@fr,
-        "modo gramatical"@gl,
-        "מודוס"@he,
-        "igemód"@hu,
-        "Hættir sagna"@is,
-        "modo"@it,
-        "Nuosaka"@lt,
-        "gramatiskā izteiksme"@lv,
-        "глаголски начин"@mk,
-        "grammatisk modus"@nb,
-        "wijs"@nl,
-        "Modus"@nn,
-        "tryb"@pl,
-        "modo verbal"@pt,
-        "mod al verbului"@ro,
-        "наклонение глагола"@ru,
-        "slovesný spôsob"@sk,
-        "Glagolski naklon"@sl,
-        "Format e shtjelluara të foljes"@sq,
-        "глаголски начин"@sr,
-        "modus"@sv,
-        "способи дієслів"@uk ;
-    terms:replaces lexinfo2:Mood .
+    terms:replaces lexinfo2:ModificationType ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :PPFrame a owl:Class ;
     rdfs:label "pp frame"@en,
@@ -7513,7 +7654,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "лице"@sr,
         "grammatisk person"@sv,
         "граматична особа"@uk ;
-    terms:replaces lexinfo2:Person .
+    terms:replaces lexinfo2:Person ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :SententialFrame a owl:Class ;
     rdfs:label "sentential frame"@en ;
@@ -7536,7 +7678,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :TemporalQualifier a owl:Class ;
     rdfs:label "temporal qualifier"@en ;
-    terms:replaces lexinfo2:TemporalQualifier .
+    terms:replaces lexinfo2:TemporalQualifier ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Voice a owl:Class ;
     rdfs:label "Залог"@bg,
@@ -7570,7 +7713,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "Diateza"@sq,
         "diates"@sv,
         "стан"@uk ;
-    terms:replaces lexinfo2:Voice .
+    terms:replaces lexinfo2:Voice ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :copulativeArg a owl:ObjectProperty ;
     rdfs:label "copulative arg"@en ;
@@ -7583,16 +7727,16 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 :head a owl:ObjectProperty ;
     rdfs:label "head"@en ;
     terms:replaces lexinfo2:head ;
-    rdfs:comment "Indicates the head element of a phrase"@en ;
+    rdfs:comment "Indicates the syntactic head of a phrase"@en ;
     rdfs:domain ontolex:LexicalEntry ;
     rdfs:range ontolex:LexicalEntry ;
     rdfs:subPropertyOf vartrans:lexicalRel .
 
 :holonymTerm a owl:ObjectProperty,
         owl:TransitiveProperty ;
-    rdfs:label "holonym term"@en ;
+    rdfs:label "holonym"@en ;
     terms:replaces lexinfo2:holonymTerm ;
-    rdfs:comment "Indicates that the referenced element is a part of this object"@en ;
+    rdfs:comment "Indicates that the referenced concept is a part of this concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :partitiveRelation ;
@@ -7600,9 +7744,9 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
 
 :meronymTerm a owl:ObjectProperty,
         owl:TransitiveProperty ;
-    rdfs:label "meronym term"@en ;
+    rdfs:label "meronym"@en ;
     terms:replaces lexinfo2:meronymTerm ;
-    rdfs:comment "Indicates this is a part of another concept"@en ;
+    rdfs:comment "Indicates that this concept is a part of another concept"@en ;
     rdfs:domain ontolex:LexicalSense ;
     rdfs:range ontolex:LexicalSense ;
     rdfs:subPropertyOf :partitiveRelation ;
@@ -7669,7 +7813,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "Species"@sk,
         "species"@sv,
         "визначеність"@uk ;
-    terms:replaces lexinfo2:Definiteness .
+    terms:replaces lexinfo2:Definiteness ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Noun a owl:Class ;
     rdfs:label "назоўнік"@be,
@@ -7790,7 +7935,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "Glagolski vid"@sl,
         "aspekt"@sv,
         "вид"@uk ;
-    terms:replaces lexinfo2:Aspect .
+    terms:replaces lexinfo2:Aspect ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :DeclarativeFrame a owl:Class ;
     rdfs:label "declarative frame"@en ;
@@ -7839,7 +7985,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "род"@sr,
         "genus"@sv,
         "рід"@uk ;
-    terms:replaces lexinfo2:Gender .
+    terms:replaces lexinfo2:Gender ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :GerundFrame a owl:Class ;
     rdfs:label "gerund frame"@en,
@@ -7856,6 +8003,10 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
     terms:replaces lexinfo2:PostPositiveArgument ;
     rdfs:comment "Indicates an argument of an adjective indicated by post-positive modification. An example in english would be that \"that is something interesting\", where the adjective interesting post-postively modifies something"@en ;
     rdfs:subClassOf synsem:SyntacticArgument .
+
+:ReliabilityCode a owl:Class ;
+    rdfs:label "reliability code"@en ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Tense a owl:Class ;
     rdfs:label "час"@be,
@@ -7891,7 +8042,8 @@ Barack Obama is the president/The president is Barack Obama"""@en ;
         "глаголско време"@sr,
         "tempus"@sv,
         "час"@uk ;
-    terms:replaces lexinfo2:Tense .
+    terms:replaces lexinfo2:Tense ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :complement a owl:ObjectProperty ;
     rdfs:label "complement"@en ;
@@ -7941,10 +8093,6 @@ He is happy/*happy is him"""@en ;
     owl:equivalentClass [ a owl:Restriction ;
             owl:onProperty :partOfSpeech ;
             owl:someValuesFrom :DeterminerPOS ] .
-
-:NormativeAuthorization a owl:Class ;
-    rdfs:label "normative authorization"@en ;
-    terms:replaces lexinfo2:NormativeAuthorization .
 
 :Object rdfs:label "object"@en ;
     terms:replaces lexinfo2:Object ;
@@ -7998,9 +8146,11 @@ He is happy/*happy is him"""@en ;
             owl:onProperty :partOfSpeech ;
             owl:someValuesFrom :VerbPOS ] .
 
-:VerbFormMood a owl:Class ;
-    rdfs:label "verb form mood"@en ;
-    terms:replaces lexinfo2:VerbFormMood .
+:formMoodVariant a owl:ObjectProperty ;
+    rdfs:label "form mood variant"@en ;
+    terms:replaces lexinfo2:formMoodVariant ;
+    rdfs:domain ontolex:Form ;
+    rdfs:range ontolex:Form .
 
 :object a owl:ObjectProperty ;
     rdfs:label "object"@en ;
@@ -8103,7 +8253,8 @@ He is happy/*happy is him"""@en ;
         "број"@sr,
         "numerus"@sv,
         "число"@uk ;
-    terms:replaces lexinfo2:Number .
+    terms:replaces lexinfo2:Number ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :Numeral a owl:Class ;
     rdfs:label "лічэбнік"@be,
@@ -8162,7 +8313,51 @@ He is happy/*happy is him"""@en ;
     rdfs:subPropertyOf synsem:synArg .
 
 :BaseType a owl:Class ;
-    rdfs:label "base type"@en .
+    rdfs:label "base type"@en ;
+    rdfs:subClassOf :LinguisticCategory .
+
+:Mood a owl:Class ;
+    rdfs:label "лад дзеяслова"@be,
+        "Наклонение"@bg,
+        "mode"@ca,
+        "slovesný způsob"@cs,
+        "modus"@da,
+        "Modus"@de,
+        "έγκλιση"@el,
+        "mood"@en,
+        "modo gramatical"@es,
+        "Kõneviis"@et,
+        "modu gramatikal"@eu,
+        "tapaluokka"@fi,
+        "mode"@fr,
+        "modo gramatical"@gl,
+        "מודוס"@he,
+        "igemód"@hu,
+        "Hættir sagna"@is,
+        "modo"@it,
+        "Nuosaka"@lt,
+        "gramatiskā izteiksme"@lv,
+        "глаголски начин"@mk,
+        "grammatisk modus"@nb,
+        "wijs"@nl,
+        "Modus"@nn,
+        "tryb"@pl,
+        "modo verbal"@pt,
+        "mod al verbului"@ro,
+        "наклонение глагола"@ru,
+        "slovesný spôsob"@sk,
+        "Glagolski naklon"@sl,
+        "Format e shtjelluara të foljes"@sq,
+        "глаголски начин"@sr,
+        "modus"@sv,
+        "способи дієслів"@uk ;
+    terms:replaces lexinfo2:Mood ;
+    rdfs:subClassOf :LinguisticCategory .
+
+:NormativeAuthorization a owl:Class ;
+    rdfs:label "normative authorization"@en ;
+    terms:replaces lexinfo2:NormativeAuthorization ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :InfinitiveFrame a owl:Class ;
     rdfs:label "infinitive frame"@en ;
@@ -8197,11 +8392,13 @@ He is happy/*happy is him"""@en ;
         "языковой регистр"@ru,
         "регистар"@sr,
         "Register"@sv ;
-    terms:replaces lexinfo2:Register .
+    terms:replaces lexinfo2:Register ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :TermElement a owl:Class ;
     rdfs:label "term element"@en ;
-    terms:replaces lexinfo2:TermElement .
+    terms:replaces lexinfo2:TermElement ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :subject a owl:ObjectProperty ;
     rdfs:label "subject"@en ;
@@ -8340,6 +8537,10 @@ He is happy/*happy is him"""@en ;
             owl:onProperty :partOfSpeech ;
             owl:someValuesFrom :PronounPOS ] .
 
+:LinguisticCategory a owl:Class ;
+    rdfs:label "linguistic category"@en ;
+    rdfs:comment "A category of linguistic description, such as part of speech, case or gender. Its subclasses are the classes of values of LexInfo, whose instances are the values of the category."@en .
+
 :formCaseVariant a owl:ObjectProperty ;
     rdfs:label "form case variant"@en ;
     terms:replaces lexinfo2:formCaseVariant ;
@@ -8382,11 +8583,13 @@ He is happy/*happy is him"""@en ;
         "падеж"@sr,
         "kasus"@sv,
         "відмінок"@uk ;
-    terms:replaces lexinfo2:Case .
+    terms:replaces lexinfo2:Case ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :TermType a owl:Class ;
     rdfs:label "term type"@en ;
-    terms:replaces lexinfo2:TermType .
+    terms:replaces lexinfo2:TermType ;
+    rdfs:subClassOf :LinguisticCategory .
 
 :VerbFrame a owl:Class ;
     rdfs:label "verb frame"@en,
@@ -8470,5 +8673,6 @@ He is happy/*happy is him"""@en ;
         "врста речи"@sr,
         "ordklass"@sv,
         "частина мови"@uk ;
-    terms:replaces lexinfo2:PartOfSpeech .
+    terms:replaces lexinfo2:PartOfSpeech ;
+    rdfs:subClassOf :LinguisticCategory .
 
